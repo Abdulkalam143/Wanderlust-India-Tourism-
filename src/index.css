@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Wanderlust — Tourism design system. All colors HSL. */
+
+@layer base {
+  :root {
+    --background: 38 40% 98%;
+    --foreground: 195 45% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 195 45% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 195 45% 12%;
+
+    /* Deep teal as primary brand */
+    --primary: 188 70% 22%;
+    --primary-foreground: 38 50% 97%;
+    --primary-glow: 184 60% 42%;
+
+    /* Sunset coral as secondary accent */
+    --secondary: 14 85% 62%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 38 25% 94%;
+    --muted-foreground: 195 15% 40%;
+
+    --accent: 38 90% 60%;
+    --accent-foreground: 195 45% 12%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 195 20% 88%;
+    --input: 195 20% 90%;
+    --ring: 188 70% 32%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-sunset: linear-gradient(135deg, hsl(14 85% 62%), hsl(38 90% 60%));
+    --gradient-ocean: linear-gradient(135deg, hsl(188 70% 22%), hsl(184 60% 42%));
+    --gradient-hero: linear-gradient(180deg, hsl(195 60% 8% / 0.1) 0%, hsl(195 60% 8% / 0.65) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100% / 0) 50%, hsl(195 60% 8% / 0.85) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 10px 30px -12px hsl(188 70% 22% / 0.18);
+    --shadow-glow: 0 20px 60px -20px hsl(14 85% 62% / 0.4);
+    --shadow-card: 0 4px 20px -8px hsl(195 45% 12% / 0.12);
+
+    /* Glass */
+    --glass-bg: hsl(0 0% 100% / 0.7);
+    --glass-border: hsl(0 0% 100% / 0.3);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 38 40% 98%;
+    --sidebar-foreground: 195 45% 12%;
+    --sidebar-primary: 188 70% 22%;
+    --sidebar-primary-foreground: 38 50% 97%;
+    --sidebar-accent: 38 25% 94%;
+    --sidebar-accent-foreground: 195 45% 12%;
+    --sidebar-border: 195 20% 88%;
+    --sidebar-ring: 188 70% 32%;
+  }
+
+  .dark {
+    --background: 195 45% 7%;
+    --foreground: 38 30% 95%;
+
+    --card: 195 40% 10%;
+    --card-foreground: 38 30% 95%;
+
+    --popover: 195 40% 10%;
+    --popover-foreground: 38 30% 95%;
+
+    --primary: 184 65% 55%;
+    --primary-foreground: 195 45% 7%;
+    --primary-glow: 184 60% 42%;
+
+    --secondary: 14 85% 62%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 195 30% 14%;
+    --muted-foreground: 195 15% 65%;
+
+    --accent: 38 90% 60%;
+    --accent-foreground: 195 45% 7%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 195 25% 18%;
+    --input: 195 25% 18%;
+    --ring: 184 65% 55%;
+
+    --gradient-sunset: linear-gradient(135deg, hsl(14 85% 62%), hsl(38 90% 60%));
+    --gradient-ocean: linear-gradient(135deg, hsl(188 70% 18%), hsl(184 60% 35%));
+    --gradient-hero: linear-gradient(180deg, hsl(195 60% 4% / 0.2) 0%, hsl(195 60% 4% / 0.8) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(195 60% 8% / 0) 50%, hsl(195 60% 4% / 0.92) 100%);
+
+    --shadow-soft: 0 10px 30px -12px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 20px 60px -20px hsl(14 85% 62% / 0.35);
+    --shadow-card: 0 4px 20px -8px hsl(0 0% 0% / 0.4);
+
+    --glass-bg: hsl(195 40% 10% / 0.6);
+    --glass-border: hsl(184 65% 55% / 0.2);
+
+    --sidebar-background: 195 45% 7%;
+    --sidebar-foreground: 38 30% 95%;
+    --sidebar-primary: 184 65% 55%;
+    --sidebar-primary-foreground: 195 45% 7%;
+    --sidebar-accent: 195 30% 14%;
+    --sidebar-accent-foreground: 38 30% 95%;
+    --sidebar-border: 195 25% 18%;
+    --sidebar-ring: 184 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+  }
+
+  .text-gradient-sunset {
+    background: var(--gradient-sunset);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@layer utilities {
+  .bg-gradient-sunset { background: var(--gradient-sunset); }
+  .bg-gradient-ocean { background: var(--gradient-ocean); }
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-card-overlay { background: var(--gradient-card); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .transition-smooth { transition: all 0.4s var(--transition-smooth); }
+}
